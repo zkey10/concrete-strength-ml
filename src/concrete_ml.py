@@ -122,3 +122,78 @@ def clean_scm_dataset(raw):
     removed = scm[reason != ""].assign(reason=reason[reason != ""])
     kept = scm[reason == ""].copy()
     return kept, removed
+
+
+# ---------------------------------------------------------------------------
+# Shortcut for predicting new recipes (used by notebooks/try_your_mix.ipynb)
+# ---------------------------------------------------------------------------
+
+UCI_FEATURES = ["cement", "slag", "fly_ash", "water", "superplasticizer", "coarse_agg",
+                "fine_agg", "age", "binder", "w_b_ratio", "log_age"]
+
+MULTI_FEATURES = ["cement", "slag", "fly_ash", "silica_fume", "water", "superplasticizer",
+                  "coarse_agg", "fine_agg", "age", "w_b_ratio", "slag_frac", "fly_ash_frac",
+                  "sf_frac", "sp_per_binder", "agg_binder"]
+
+
+def train_models(data_dir):
+    """Train the two final models used in the project.
+
+    Returns a dict with:
+      uci_model      : gradient boosting trained on the UCI data (any age)
+      combined_model : physics-constrained model trained on UCI + SCM data
+      uci, scm       : the cleaned training tables (with features)
+    """
+    from sklearn.ensemble import GradientBoostingRegressor, HistGradientBoostingRegressor
+    from pathlib import Path
+
+    data_dir = Path(data_dir)
+    uci = add_features(load_uci(data_dir / "Concrete_Data.xls").drop_duplicates()
+                       .reset_index(drop=True))
+
+    scm, _ = clean_scm_dataset(pd.read_excel(data_dir / "SCM-based concrete.xlsx"))
+    key = RECIPE_COLUMNS + ["age"]
+    uci_keys = set(map(tuple, uci[key].round(1).values))
+    dup_papers = scm.loc[scm[key].round(1).apply(tuple, axis=1).isin(uci_keys), "paper"].unique()
+    scm = scm[~scm["paper"].isin(dup_papers)].reset_index(drop=True)
+
+    uci_model = GradientBoostingRegressor(n_estimators=500, learning_rate=0.05,
+                                          max_depth=4, random_state=42)
+    uci_model.fit(uci[UCI_FEATURES].astype(float), uci["strength"])
+
+    both = pd.concat([uci, scm], ignore_index=True)
+    combined_model = HistGradientBoostingRegressor(max_iter=600, learning_rate=0.05,
+                                                   max_leaf_nodes=31,
+                                                   monotonic_cst={"w_b_ratio": -1, "age": 1},
+                                                   random_state=42)
+    combined_model.fit(both[MULTI_FEATURES].astype(float), both["strength"])
+    return {"uci_model": uci_model, "combined_model": combined_model, "uci": uci, "scm": scm}
+
+
+def predict_mix(models, mix, ages=(3, 7, 28, 56, 90)):
+    """Predict strength of one mix (dict of kg/m³) at several ages with both models."""
+    rows = []
+    for age in ages:
+        m = add_features(pd.DataFrame([{**mix, "age": age}]))
+        row = {"age (days)": age,
+               "combined model (MPa)": round(float(models["combined_model"].predict(
+                   m[MULTI_FEATURES].astype(float))[0]), 1)}
+        if m["silica_fume"].iloc[0] == 0:         # the UCI model has never seen silica fume
+            row["UCI model (MPa)"] = round(float(models["uci_model"].predict(
+                m[UCI_FEATURES].astype(float))[0]), 1)
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def similar_mixes(models, mix, n=5):
+    """The n most similar training mixes (by w/b, binder and binder composition) at 28 days."""
+    pool = pd.concat([models["uci"].assign(source="UCI"), models["scm"].assign(source="SCM")],
+                     ignore_index=True)
+    pool = pool[pool["age"] == 28]
+    cols = ["w_b_ratio", "binder", "slag_frac", "fly_ash_frac", "sf_frac", "sp_per_binder"]
+    target = add_features(pd.DataFrame([{**mix, "age": 28}]))[cols].iloc[0]
+    scale = pool[cols].std().replace(0, 1)
+    dist = (((pool[cols] - target) / scale) ** 2).sum(axis=1) ** 0.5
+    out = pool.assign(distance=dist.round(2)).nsmallest(n, "distance")
+    return out[["source", "cement", "slag", "fly_ash", "silica_fume", "water",
+                "superplasticizer", "w_b_ratio", "strength", "distance"]].round(2)

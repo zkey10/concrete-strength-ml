@@ -22,6 +22,14 @@ The main finding: **mix proportions alone cannot predict strength across laborat
 
 ---
 
+## Try your own mix
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zkey10/concrete-strength-ml/blob/main/notebooks/try_your_mix.ipynb)
+
+Open `notebooks/try_your_mix.ipynb` in Colab, type a recipe into the form (kg/m³, or kg per lab batch), and click **Runtime → Run all**. In about 20 seconds you get the predicted strength at 3–90 days, the water/binder ratio, embodied CO₂, the most similar mixes in the training data, and a warning if the mix is unlike anything the models have seen.
+
+---
+
 ## 1. Model performance
 
 Inputs: cement, slag, fly ash, water, superplasticizer, coarse and fine aggregate (kg/m³) and age (days), plus three engineered features: total binder, **water/binder ratio** and log(age).
@@ -138,7 +146,8 @@ These are UK/European averages. Values for a specific project should come from t
 
 ```
 ├── notebooks/concrete_strength_ml.ipynb   full analysis, with outputs
-├── src/concrete_ml.py                     features, CO₂ factors, data cleaning
+├── notebooks/try_your_mix.ipynb           shortcut: predict strength for a new recipe
+├── src/concrete_ml.py                     features, CO₂ factors, data cleaning, prediction helpers
 ├── data/                                  datasets and the lab mix (see data/README.md)
 ├── results/                               figures and result tables (CSV, JSON)
 └── requirements.txt
