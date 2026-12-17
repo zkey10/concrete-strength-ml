@@ -2,6 +2,8 @@
 
 Predicting the compressive strength of concrete from its mix design, using the model to study how much cement can be replaced by slag, and testing honestly whether a model trained on published data can predict concrete from a different laboratory.
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zkey10/concrete-strength-ml/blob/main/notebooks/concrete_strength_ml.ipynb)
+
 **Author:** Zaki Kalid Ahmed, civil engineering student (construction materials and sustainable concrete)
 **Tools:** Python, pandas, scikit-learn, matplotlib
 
@@ -151,7 +153,7 @@ pip install -r requirements.txt
 jupyter notebook notebooks/concrete_strength_ml.ipynb
 ```
 
-Or open the notebook in Google Colab, upload the `data/` and `src/` folders, and run all cells.
+Or click **Open in Colab** at the top of this page and choose **Runtime → Run all**. The first cell downloads the data and code automatically (about 1–2 minutes to run).
 
 ## Data sources and licences
 
