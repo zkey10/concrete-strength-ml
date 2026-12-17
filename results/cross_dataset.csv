@@ -1,0 +1,5 @@
+Test,n,R2,MAE_MPa,RMSE_MPa
+Train UCI -> test SCM (28 d),1314,0.427,10.31,13.69
+Train SCM -> test UCI (28 d),419,0.611,6.87,8.98
+"Combined, unseen recipes: UCI",1005,0.873,4.06,5.79
+"Combined, unseen papers: SCM",1314,0.568,8.53,11.88

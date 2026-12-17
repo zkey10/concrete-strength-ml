@@ -1,0 +1,4 @@
+Model,R2,MAE_MPa,RMSE_MPa
+Linear regression,0.814,5.71,7.45
+Random forest,0.919,3.45,4.92
+Gradient boosting,0.947,2.64,3.98

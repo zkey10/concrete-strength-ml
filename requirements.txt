@@ -1,0 +1,9 @@
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn>=1.2
+xlrd
+openpyxl
+jupyter
+ucimlrepo

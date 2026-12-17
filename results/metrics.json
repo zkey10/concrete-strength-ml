@@ -1,0 +1,160 @@
+{
+  "uci_rows_after_dedup": 1005,
+  "test_split": {
+    "Linear regression": {
+      "R2": 0.814,
+      "MAE_MPa": 5.71,
+      "RMSE_MPa": 7.45
+    },
+    "Random forest": {
+      "R2": 0.919,
+      "MAE_MPa": 3.45,
+      "RMSE_MPa": 4.92
+    },
+    "Gradient boosting": {
+      "R2": 0.947,
+      "MAE_MPa": 2.64,
+      "RMSE_MPa": 3.98
+    }
+  },
+  "cross_validation": {
+    "Shuffled 5-fold": {
+      "Mean R2": 0.941,
+      "Min R2": 0.934
+    },
+    "Grouped by recipe (GroupKFold)": {
+      "Mean R2": 0.892,
+      "Min R2": 0.862
+    },
+    "Unshuffled 5-fold (blocks of the file)": {
+      "Mean R2": 0.669,
+      "Min R2": 0.262
+    }
+  },
+  "co2_35_45MPa": {
+    "no_scm": 339,
+    "scm_150plus": 207,
+    "reduction_pct": 39
+  },
+  "slag_replacement": [
+    {
+      "slag_pct": 0,
+      "7 d (MPa)": 28.1,
+      "28 d (MPa)": 42.9,
+      "90 d (MPa)": 52.1,
+      "CO2e (kg/m\u00b3)": 332,
+      "CO2e saving": "0%"
+    },
+    {
+      "slag_pct": 10,
+      "7 d (MPa)": 27.5,
+      "28 d (MPa)": 43.0,
+      "90 d (MPa)": 52.8,
+      "CO2e (kg/m\u00b3)": 306,
+      "CO2e saving": "8%"
+    },
+    {
+      "slag_pct": 20,
+      "7 d (MPa)": 26.7,
+      "28 d (MPa)": 43.5,
+      "90 d (MPa)": 53.4,
+      "CO2e (kg/m\u00b3)": 280,
+      "CO2e saving": "16%"
+    },
+    {
+      "slag_pct": 30,
+      "7 d (MPa)": 24.4,
+      "28 d (MPa)": 42.8,
+      "90 d (MPa)": 52.9,
+      "CO2e (kg/m\u00b3)": 254,
+      "CO2e saving": "23%"
+    },
+    {
+      "slag_pct": 40,
+      "7 d (MPa)": 22.3,
+      "28 d (MPa)": 41.2,
+      "90 d (MPa)": 52.1,
+      "CO2e (kg/m\u00b3)": 228,
+      "CO2e saving": "31%"
+    },
+    {
+      "slag_pct": 50,
+      "7 d (MPa)": 20.8,
+      "28 d (MPa)": 40.2,
+      "90 d (MPa)": 50.8,
+      "CO2e (kg/m\u00b3)": 202,
+      "CO2e saving": "39%"
+    },
+    {
+      "slag_pct": 60,
+      "7 d (MPa)": 18.4,
+      "28 d (MPa)": 35.1,
+      "90 d (MPa)": 45.8,
+      "CO2e (kg/m\u00b3)": 176,
+      "CO2e saving": "47%"
+    },
+    {
+      "slag_pct": 70,
+      "7 d (MPa)": 19.6,
+      "28 d (MPa)": 36.4,
+      "90 d (MPa)": 46.7,
+      "CO2e (kg/m\u00b3)": 150,
+      "CO2e saving": "55%"
+    }
+  ],
+  "scm_rows": {
+    "raw": 1456,
+    "removed_checks": 20,
+    "removed_duplicates": 122,
+    "used": 1314
+  },
+  "cross_dataset": {
+    "Train UCI -> test SCM (28 d)": {
+      "n": 1314,
+      "R2": 0.427,
+      "MAE_MPa": 10.31,
+      "RMSE_MPa": 13.69
+    },
+    "Train SCM -> test UCI (28 d)": {
+      "n": 419,
+      "R2": 0.611,
+      "MAE_MPa": 6.87,
+      "RMSE_MPa": 8.98
+    },
+    "Combined, unseen recipes: UCI": {
+      "n": 1005,
+      "R2": 0.873,
+      "MAE_MPa": 4.06,
+      "RMSE_MPa": 5.79
+    },
+    "Combined, unseen papers: SCM": {
+      "n": 1314,
+      "R2": 0.568,
+      "MAE_MPa": 8.53,
+      "RMSE_MPa": 11.88
+    }
+  },
+  "lab_mix": [
+    {
+      "age (days)": 7,
+      "measured (MPa)": 46.8,
+      "predicted, UCI model (MPa)": 23.9,
+      "error (MPa)": -22.9,
+      "predicted, combined model (MPa)": 21.2
+    },
+    {
+      "age (days)": 28,
+      "measured (MPa)": 61.71,
+      "predicted, UCI model (MPa)": 37.1,
+      "error (MPa)": -24.6,
+      "predicted, combined model (MPa)": 36.9
+    }
+  ],
+  "published_sp_mixes_wb_042_050": {
+    "n": 163,
+    "median": 38.2,
+    "pct_weaker_than_lab": 88,
+    "paper_mean_min": 16.6,
+    "paper_mean_max": 66.1
+  }
+}
