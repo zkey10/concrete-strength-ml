@@ -28,6 +28,12 @@ The main finding: **mix proportions alone cannot predict strength across laborat
 
 Open `notebooks/try_your_mix.ipynb` in Colab, type a recipe into the form (kg/m³, or kg per lab batch), and click **Runtime → Run all**. In about 20 seconds you get the predicted strength at 3–90 days, the water/binder ratio, embodied CO₂, the most similar mixes in the training data, and a warning if the mix is unlike anything the models have seen.
 
+## Web predictor
+
+**Live page:** https://zkey10.github.io/concrete-strength-ml/
+
+A webpage version of the predictor (`docs/index.html`) runs both trained models directly in the browser: enter a mix per m³ or per lab batch, with presets for the lab reference mix and four example mixes, and see predicted strength from 3 to 90 days, w/b, embodied CO₂, a strength-development chart and the most similar known mixes. The models are exported by `scripts/export_web_model.py`, which also checks that the exported trees give the same predictions as scikit-learn.
+
 ---
 
 ## 1. Model performance
@@ -147,6 +153,8 @@ These are UK/European averages. Values for a specific project should come from t
 ```
 ├── notebooks/concrete_strength_ml.ipynb   full analysis, with outputs
 ├── notebooks/try_your_mix.ipynb           shortcut: predict strength for a new recipe
+├── docs/                                  web predictor (GitHub Pages)
+├── scripts/export_web_model.py            exports the models for the web page
 ├── src/concrete_ml.py                     features, CO₂ factors, data cleaning, prediction helpers
 ├── data/                                  datasets and the lab mix (see data/README.md)
 ├── results/                               figures and result tables (CSV, JSON)
